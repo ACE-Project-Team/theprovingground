@@ -34,6 +34,7 @@ SHIP = [
     ("gamemode/", "gamemodes/" + NAME + "/gamemode/"),
     ("entities/", "gamemodes/" + NAME + "/entities/"),
     ("resource/fonts/", "resource/fonts/"),
+    ("maps/graphs/", "maps/graphs/"),
     ("icon24.png", "gamemodes/" + NAME + "/icon24.png"),
     ("logo.png", "gamemodes/" + NAME + "/logo.png"),
 ]
