@@ -702,14 +702,14 @@ TPG.Maps.Configs = {
             capMultiplier = 0.02,
             objectives = {
                 { pos = Vector(-10196, 9406, -3320), name = "Green Field" },
-                { pos = Vector(72, -286, -3449), name = "Fort Center" },
+                { pos = Vector(72, -286, -3449), name = "Fort Center", noBots = true },
                 { pos = Vector(8196, -8603, -2994), name = "Corner Hill" },
             },
         },
         [GAMEMODE_KOTH] = {
             capMultiplier = 0.15,
             objectives = {
-                { pos = Vector(72, -286, -3449), name = "The Hill" },
+                { pos = Vector(72, -286, -3449), name = "The Hill", noBots = true },
             },
         },
         [GAMEMODE_DM] = {

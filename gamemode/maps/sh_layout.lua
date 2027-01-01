@@ -148,6 +148,7 @@ function TPG.Layout.Normalize(data)
                 team = (pt.type == "spawn") and team or nil,
                 pos  = pt.pos,
                 name = isstring(pt.name) and pt.name ~= "" and pt.name or nil,
+                noBots = pt.noBots == true or nil,
             }
         end
     end
@@ -228,7 +229,7 @@ function TPG.Layout.Apply(config, data)
             config.ctfFlag = pos
         elseif lists[pt.type] then
             local list = lists[pt.type]
-            list[#list + 1] = { pos = pos, name = pt.name or TPG.Layout.DefaultName(pt.type, #list + 1) }
+            list[#list + 1] = { pos = pos, name = pt.name or TPG.Layout.DefaultName(pt.type, #list + 1), noBots = pt.noBots or nil }
         end
     end
 
@@ -257,7 +258,7 @@ local function objectiveBlock(lines, mode, block, withCap)
     end
     lines[#lines + 1] = "        objectives = {"
     for _, o in ipairs(block.objectives or {}) do
-        lines[#lines + 1] = string.format("            { pos = %s, name = %q },", vec(o.pos), o.name or "")
+        lines[#lines + 1] = string.format("            { pos = %s, name = %q%s },", vec(o.pos), o.name or "", o.noBots and ", noBots = true" or "")
     end
     lines[#lines + 1] = "        },"
     lines[#lines + 1] = "    },"

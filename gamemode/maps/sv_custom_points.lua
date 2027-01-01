@@ -118,7 +118,7 @@ function TPG.Maps.ImportBuiltin(ptype)
 
     local n = 0
     for _, o in ipairs(block.objectives or {}) do
-        table.insert(data.points, { type = ptype, pos = vToT(o.pos), name = o.name })
+        table.insert(data.points, { type = ptype, pos = vToT(o.pos), name = o.name, noBots = o.noBots or nil })
         n = n + 1
     end
 

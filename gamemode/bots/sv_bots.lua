@@ -630,7 +630,13 @@ local function planTeam(teamId, bots, now)
 
     local enemy  = enemyTeam(teamId)
     local mode   = TPG.State.gameType
-    local points = ents.FindByClass("tpg_controlpoint")
+    -- Points flagged noBots in the map config don't exist for bot planning:
+    -- typically positions infantry can't physically reach, which bots would
+    -- otherwise target forever, the engine reporting no path every tick.
+    local points = {}
+    for _, pt in ipairs(ents.FindByClass("tpg_controlpoint")) do
+        if not pt.TPG_NoBots then points[#points + 1] = pt end
+    end
 
     -- Only the carrier is marked below, so a bot that dropped the flag, or a
     -- round that moved on, loses the mark on this same pass.

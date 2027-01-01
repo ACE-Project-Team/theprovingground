@@ -160,3 +160,25 @@ it("is quiet on a sound layout", function()
     config.ctfFlag = nil
     expect.eq(#TPG.Layout.Check(config), 0, table.concat(TPG.Layout.Check(config), "\n"))
 end)
+
+describe("layout: noBots")
+
+it("survives normalize, apply and export", function()
+    local data = TPG.Layout.Normalize({ points = {
+        { type = "cp", pos = { x = 1, y = 1, z = 1 }, name = "Reachable" },
+        { type = "cp", pos = { x = 2, y = 2, z = 2 }, name = "Mesa", noBots = true },
+    } })
+    expect.eq(data.points[2].noBots, true)
+    expect.nils(data.points[1].noBots)
+
+    local config = cfg()
+    TPG.Layout.Apply(config, data)
+    expect.eq(config[GAMEMODE_CP].objectives[2].noBots, true)
+    expect.nils(config[GAMEMODE_CP].objectives[1].noBots)
+
+    local text = TPG.Layout.Export("gm_test", config, "open")
+    local chunk = assert(loadstring("return {" .. text .. "}"))
+    local back = chunk().gm_test
+    expect.eq(back[GAMEMODE_CP].objectives[2].noBots, true)
+    expect.nils(back[GAMEMODE_CP].objectives[1].noBots)
+end)

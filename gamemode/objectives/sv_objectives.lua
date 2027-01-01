@@ -26,7 +26,7 @@ TPG.Objectives = TPG.Objectives or {}
 -- An empty or missing list leaves the round with no objectives at all, which in
 -- most modes means one that can never end -- a map with no block for the
 -- current game type is the usual cause.
--- @tparam table objectiveList Entries of `{ pos = Vector, name = string }`, as
+-- @tparam table objectiveList Entries of `{ pos = Vector, name = string, noBots = true? }`, as
 --  returned by `TPG.Maps.GetObjectives`. Names default to "Point N".
 -- @realm server
 function TPG.Objectives.SpawnAll(objectiveList)
@@ -56,6 +56,7 @@ function TPG.Objectives.SpawnAll(objectiveList)
             -- Set point data
             ent.PointID = i
             ent.PointName = objData.name or ("Point " .. i)
+            ent.TPG_NoBots = objData.noBots or nil
 
             -- Network to clients
             ent:SetupNetworking()
