@@ -348,14 +348,14 @@ TPG.Maps.Configs = {
             capMultiplier = 0.02,
             objectives = {
                 { pos = Vector(3897, -4170, 1744), name = "Brick Factory" },
-                { pos = Vector(12, 251, 2048), name = "Bridge" },
+                { pos = Vector(12, 251, 2048), name = "Bridge", noBots = true },
                 { pos = Vector(-3988, 4155, 1744), name = "Office" },
             },
         },
         [GAMEMODE_KOTH] = {
             capMultiplier = 0.15,
             objectives = {
-                { pos = Vector(12, 251, 2048), name = "The Hill" },
+                { pos = Vector(12, 251, 2048), name = "The Hill", noBots = true },
             },
         },
         [GAMEMODE_DM] = {
@@ -733,9 +733,9 @@ TPG.Maps.Configs = {
         [GAMEMODE_CP] = {
             capMultiplier = 0.02,
             objectives = {
-                { pos = Vector(7137, 4178, 1094), name = "Mansion" },
+                { pos = Vector(7137, 4178, 1094), name = "Mansion", noBots = true },
                 { pos = Vector(-1574, -714, 624), name = "City Center" },
-                { pos = Vector(-10160, -4701, 1112), name = "Haunted House" },
+                { pos = Vector(-10160, -4701, 1112), name = "Haunted House", noBots = true },
             },
         },
         [GAMEMODE_KOTH] = {
@@ -861,15 +861,15 @@ TPG.Maps.Configs = {
         [GAMEMODE_CP] = {
             capMultiplier = 0.02,
             objectives = {
-                { pos = Vector(5744, 7011, -10578), name = "Beachside Bunker" },
-                { pos = Vector(8721, 11872, -9559), name = "The Tower" },
+                { pos = Vector(5744, 7011, -10578), name = "Beachside Bunker", noBots = true },
+                { pos = Vector(8721, 11872, -9559), name = "The Tower", noBots = true },
                 { pos = Vector(13502, 11900, -10752), name = "End of the Line" },
             },
         },
         [GAMEMODE_KOTH] = {
             capMultiplier = 0.15,
             objectives = {
-                { pos = Vector(8721, 11872, -9559), name = "The Hill" },
+                { pos = Vector(8721, 11872, -9559), name = "The Hill", noBots = true },
             },
         },
         [GAMEMODE_DM] = {
